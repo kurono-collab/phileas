@@ -92,6 +92,14 @@ h2 .tag{margin-left:.6em;position:relative;top:-.2em}
 .pic>.phone{width:min(380px,100%)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;width:min(604px,100%);align-items:start}
 .pair .phone:last-child{margin-top:36px}
+/* Row 9a, the iPhone Duo (11 §6.1, The iPhone Duo's two pictures): the closed Duo beside the words, the open
+   one under both, each at the iPhone's scale (443 and 871 px, not 380); on a narrower window they shrink
+   together, the closed one 443/871 of the open. */
+.row.duo-row{grid-template-columns:minmax(0,1fr) minmax(min(100%,443px),1fr);row-gap:clamp(28px,4vw,48px)}
+.duo-closed{width:min(443px,100%)}
+.duo-wide{grid-column:1/-1;width:min(871px,100%);justify-self:center}
+.duo-open{width:100%}
+.chip .tag{font-size:.66rem;padding:2px 8px;margin-left:.45em;vertical-align:.1em}
 .items{display:grid;gap:16px;margin-top:22px}
 .item h3{font-size:1.3rem}
 .item p{margin-top:6px;color:var(--ink2);font-size:.98rem}
@@ -124,6 +132,13 @@ h2 .tag{margin-left:.6em;position:relative;top:-.2em}
 .closing .soon{margin-top:0}
 footer{border-top:1px solid var(--hairline);padding-block:28px 8px;display:grid;gap:14px;color:var(--ink2);font-size:.9rem}
 footer .disclaimer{max-width:60ch}
+/* Two rows from 900 px since the Duo's chip (11 §6.1, The landing of 2026-11-03): one row needs about 780. */
+@media (min-width:821px) and (max-width:900px){:root{--bar-h:6.75rem}
+.bar-in{min-height:0;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"logo end" "chips chips";row-gap:6px;padding-top:10px}
+.logo{grid-area:logo}.end{grid-area:end}
+.chips{grid-area:chips;justify-self:stretch;min-width:0;gap:8px;padding:3px 0 11px}
+.chip{background:var(--panel);border:1px solid var(--hairline);padding:6px 14px;font-size:.9rem}}
+@media (max-width:1000px){.row.duo-row{grid-template-columns:minmax(0,1fr)}.duo-closed{width:min(443px,50.86%)}}
 @media (max-width:820px){:root{--bar-h:6.75rem}
 .bar-in{min-height:0;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"logo end" "chips chips";row-gap:6px;padding-top:10px}
 .logo{grid-area:logo}.end{grid-area:end}
