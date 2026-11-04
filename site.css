@@ -132,6 +132,7 @@ h2 .tag{margin-left:.6em;position:relative;top:-.2em}
 .closing .soon{margin-top:0}
 footer{border-top:1px solid var(--hairline);padding-block:28px 8px;display:grid;gap:14px;color:var(--ink2);font-size:.9rem}
 footer .disclaimer{max-width:60ch}
+footer .credit{max-width:60ch;font-size:.8rem}
 /* Two rows from 900 px since the Duo's chip (11 §6.1, The landing of 2026-11-03): one row needs about 780. */
 @media (min-width:821px) and (max-width:900px){:root{--bar-h:6.75rem}
 .bar-in{min-height:0;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"logo end" "chips chips";row-gap:6px;padding-top:10px}
